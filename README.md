@@ -1,30 +1,74 @@
-# CRM system
+Sistema CRM de Vendas
+Sistema web completo para gestão de relacionamento com clientes, orçamentos, produtos e equipe de vendas — com alertas automáticos e envio de e-mails integrado.
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+Aplicação fullstack desenvolvida para otimizar o processo comercial de pequenas e médias empresas. Centraliza o cadastro de clientes, controle de orçamentos, catálogo de produtos e gestão da equipe de vendas em uma única interface — com notificações automáticas por e-mail para eventos importantes.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/juliotites-projects/v0-crm-system)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/teyXppef9Ot)
+Funcionalidades
 
-## Overview
+Dashboard — visão geral com métricas de vendas, orçamentos e desempenho da equipe
+Gestão de Clientes — cadastro completo com histórico de orçamentos por cliente
+Orçamentos — criação, edição e acompanhamento de status (aberto, aprovado, recusado)
+Catálogo de Produtos — controle de produtos e preços
+Equipe de Vendedores — cadastro e gestão de vendedores
+Alertas Automáticos — geração e disparo de alertas por e-mail (aniversários, clientes inativos, orçamentos em aberto)
+Mensagens Prontas — templates de mensagens para agilizar a comunicação
+Relatórios — exportação e visualização de dados de vendas
+Envio de E-mails — integração com Resend para envio de e-mails personalizados e automáticos
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+Tecnologias
+CamadaTecnologiaFrontendNext.js 15 (App Router), React, TypeScriptEstilizaçãoTailwind CSSBackendNext.js API RoutesORMPrismaBanco de DadosPostgreSQL (Render)E-mailResendDeployVercel
 
-## Deployment
+Como Rodar Localmente
+Pré-requisitos
 
-Your project is live at:
+Node.js 18+
+PostgreSQL (local ou Render/Supabase)
 
-**[https://vercel.com/juliotites-projects/v0-crm-system](https://vercel.com/juliotites-projects/v0-crm-system)**
+Passos
+bash# Clone o repositório
+git clone https://github.com/julioTiTE/vendas.git
+cd vendas
 
-## Build your app
+# Instale as dependências
+npm install
 
-Continue building your app on:
+# Configure as variáveis de ambiente
+cp .env.example .env
+# Edite o .env com suas credenciais
 
-**[https://v0.app/chat/teyXppef9Ot](https://v0.app/chat/teyXppef9Ot)**
+# Execute as migrations do banco
+npx prisma migrate dev
 
-## How It Works
+# Inicie o servidor de desenvolvimento
+npm run dev
 
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+
+
+Crie um arquivo .env na raiz com as seguintes variáveis:
+envDATABASE_URL=postgresql://usuario:senha@host:5432/nome_banco
+RESEND_API_KEY=sua_chave_resend
+
+
+
+src/
+├── app/
+│   ├── api/              # Endpoints da API (REST)
+│   │   ├── alertas/
+│   │   ├── clientes/
+│   │   ├── dashboard/
+│   │   ├── email/
+│   │   ├── orcamentos/
+│   │   ├── produtos/
+│   │   ├── relatorios/
+│   │   └── vendedores/
+│   ├── clientes/         # Páginas de clientes
+│   ├── dashboard/        # Página principal
+│   ├── orcamentos/       # Gestão de orçamentos
+│   ├── produtos/         # Catálogo de produtos
+│   ├── relatorios/       # Relatórios
+│   └── vendedores/       # Equipe de vendas
+├── components/           # Componentes reutilizáveis
+└── lib/                  # Utilitários e configurações
+
+
+Julio — Desenvolvedor Full Stack
